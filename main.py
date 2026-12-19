@@ -1,15 +1,15 @@
-"""Meeting excuse entry for make.fun."""
+"""Late-to-work excuse entry for make.fun."""
 
 from pathlib import Path
 
-ENTRY = "I missed the meeting because my calendar sent the reminder to Past Me, who has a documented history of ignoring urgent messages."
+LINE = "I was late because the bus driver and I both trusted the traffic app, and it betrayed us with the confidence of a weather forecast."
 
 
-def main() -> None:
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(ENTRY, encoding="utf-8")
+def emit() -> None:
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
